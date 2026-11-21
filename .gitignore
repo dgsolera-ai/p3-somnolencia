@@ -5,3 +5,4 @@ features/
 *.avi
 __pycache__/
 .venv/
+models/
