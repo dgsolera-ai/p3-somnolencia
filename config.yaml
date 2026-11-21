@@ -1,0 +1,7 @@
+fps_muestreo: 10            # fotogramas por segundo que se procesan
+calibracion_s: 30           # segundos iniciales para normalizar por persona
+ventana_s: 60               # duración de cada ventana
+paso_s: 15                  # desplazamiento entre ventanas
+ventanas_consecutivas: 3    # decisión suavizada: avisos solo si N seguidas
+clases_principal: [0, 10]   # alerta frente a somnolencia
+semilla: 42
