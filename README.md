@@ -159,5 +159,5 @@ anonimato total.
 
 ## Autores
 
-- Dennios Garcia Solera : datos, extracción de indicadores, método base, modelo clásico y análisis.
+- Dennis García Solera : datos, extracción de indicadores, método base, modelo clásico y análisis.
 - Paulino Sanchiz Martínez: modelo temporal (GRU), demo con webcam e integración en el espejo.
