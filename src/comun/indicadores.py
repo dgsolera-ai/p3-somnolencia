@@ -1,3 +1,7 @@
+"""Indicadores faciales (EAR, MAR y pose) a partir de los puntos de MediaPipe.
+
+Fuente única de las fórmulas: lo usan extraer.py (Persona A) y la demo de webcam (Persona B).
+"""
 import numpy as np
 
 # Índices de la malla de MediaPipe (478 puntos). Orden: p1, p2, p3, p4, p5, p6.
