@@ -22,7 +22,8 @@ BOSTEZO_MIN_S = 1.0        # hablar abre la boca a ratos; bostezar la mantiene a
 
 
 def leer_config(ruta="config.yaml"):
-    defecto = {"fps_muestreo": 10, "calibracion_s": 30, "ventana_s": 60, "paso_s": 15}
+    defecto = {"fps_muestreo": 10, "calibracion_s": 30, "ventana_s": 60, "paso_s": 15,
+               "ventanas_consecutivas": 3, "clases_principal": [0, 10], "semilla": 42}
     try:
         with open(ruta) as f:
             return {**defecto, **yaml.safe_load(f)}
