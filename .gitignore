@@ -6,3 +6,4 @@ features/
 __pycache__/
 .venv/
 models/
+.vscode/
