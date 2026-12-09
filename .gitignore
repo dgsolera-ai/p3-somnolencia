@@ -7,3 +7,4 @@ __pycache__/
 .venv/
 models/
 .vscode/
+poster/vista-*.png

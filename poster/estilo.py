@@ -4,6 +4,7 @@ Las figuras se dibujan a su tamaño REAL de impresión: una columna del póster 
 unos 178 mm, así que un texto de 16 pt en la figura se imprime a 16 pt en el A2.
 Se guardan en SVG (vectorial, para el póster) y en PNG (para revisarlas).
 """
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import matplotlib
@@ -63,8 +64,10 @@ def aplicar():
 
 
 def coma(x, decimales=2):
-    """Número con coma decimal, como en el resto del póster."""
-    return f"{x:.{decimales}f}".replace(".", ",")
+    """Número con coma decimal, como en el resto del póster (redondeo de 0,675 a 0,68)."""
+    paso = Decimal(1).scaleb(-decimales)
+    valor = Decimal(repr(round(float(x), 9))).quantize(paso, rounding=ROUND_HALF_UP)
+    return f"{valor:.{decimales}f}".replace(".", ",")
 
 
 def guardar(fig, nombre):

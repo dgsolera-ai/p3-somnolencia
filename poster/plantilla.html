@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Póster · Detección de somnolencia en un espejo inteligente</title>
+<style>
+  @page { size: 420mm 594mm; margin: 0; }
+  :root {
+    --azul: #1f6fb8; --naranja: #e07b1a; --verde: #2e8b57;
+    --tinta: #1f2937; --gris: #6b7280; --linea: #d1d5db; --fondo: #f3f6f9;
+    --cuerpo: 17pt;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: white; }
+  body { font-family: "Roboto", sans-serif; color: var(--tinta); font-size: var(--cuerpo);
+         line-height: 1.32; }
+  .pagina { width: 420mm; height: 594mm; padding: 14mm 16mm 10mm; display: flex;
+            flex-direction: column; gap: 6mm; overflow: hidden; }
+  b, strong { font-weight: 700; }
+
+  /* Cabecera */
+  .cabecera { display: grid; grid-template-columns: 7mm 1fr auto; gap: 9mm; align-items: center;
+              background: var(--fondo); border: 0.4mm solid #e5e7eb; border-radius: 6mm;
+              overflow: hidden; padding-right: 10mm; }
+  .barra { align-self: stretch; background: linear-gradient(180deg, var(--naranja), var(--azul)); }
+  .cabecera .texto { padding: 6mm 0 6mm; }
+  .antetitulo { font-size: 17pt; font-weight: 700; letter-spacing: 0.22em; color: var(--gris); }
+  h1 { font-size: 46pt; line-height: 1.08; font-weight: 900; margin: 2mm 0 3mm; }
+  .subtitulo { font-size: 24pt; font-weight: 500; color: var(--naranja); line-height: 1.2; }
+  .autores { font-size: 20pt; margin-top: 4mm; }
+  .afiliacion { font-size: 17pt; color: var(--gris); }
+  .puntos { display: grid; grid-template-columns: repeat(9, 7mm); gap: 2.6mm; }
+  .puntos i { width: 7mm; height: 7mm; border-radius: 50%; display: block; }
+
+  /* Secciones */
+  h2 { font-size: 27pt; font-weight: 700; border-left: 2.2mm solid var(--azul); padding-left: 4mm;
+       line-height: 1.1; margin: 0 0 2.5mm; }
+  h2.naranja { border-color: var(--naranja); }
+  .etiqueta { font-size: 17pt; font-weight: 700; letter-spacing: 0.2em; color: var(--gris);
+              text-transform: uppercase; margin-bottom: 2mm; }
+  .banda img { width: 100%; display: block; }
+  .columnas { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; min-height: 0; }
+  .columna { display: flex; flex-direction: column; gap: 5mm; min-height: 0; overflow: hidden; }
+  ul { padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  li::marker { color: var(--gris); }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 15pt; color: var(--gris); font-style: italic; line-height: 1.25;
+               margin-top: 1.5mm; }
+  figcaption b { color: var(--tinta); font-style: normal; }
+
+  .caja { background: var(--fondo); border: 0.4mm solid #e5e7eb; border-radius: 4mm; padding: 4mm 5mm; }
+  .caja h3 { font-size: 22pt; color: var(--azul); line-height: 1.15; margin-bottom: 1.5mm; }
+
+  .claves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+  .clave { background: var(--fondo); border: 0.4mm solid #e5e7eb; border-radius: 4mm;
+           text-align: center; padding: 3mm 2mm; }
+  .clave .valor { font-size: 34pt; font-weight: 900; color: var(--azul); line-height: 1.05; }
+  .clave .nombre { font-size: 15pt; color: var(--gris); line-height: 1.15; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16pt; }
+  th { background: var(--tinta); color: white; text-align: right; padding: 1.8mm 2.5mm; font-weight: 700; }
+  td { text-align: right; padding: 1.8mm 2.5mm; border-bottom: 0.3mm solid var(--linea);
+       font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  tr:nth-child(even) td { background: var(--fondo); }
+  .m-base { color: var(--azul); font-weight: 700; }
+  .m-clasico { color: var(--naranja); font-weight: 700; }
+  .m-gru { color: var(--verde); font-weight: 700; }
+  .nota { font-size: 15pt; color: var(--gris); line-height: 1.25; margin-top: 1.5mm; }
+
+  .privacidad { background: #e8f3ec; border: 0.5mm solid var(--verde); border-left-width: 2.2mm;
+                border-radius: 4mm; padding: 4mm 5mm; }
+
+  .pie { display: grid; grid-template-columns: 1fr auto; gap: 10mm; align-items: end;
+         border-top: 0.4mm solid var(--linea); padding-top: 3.5mm; }
+  .referencias { font-size: 14pt; line-height: 1.3; color: var(--tinta); }
+  .qr { text-align: center; font-size: 14pt; color: var(--gris); }
+  .qr img { width: 34mm; height: 34mm; display: block; margin: 0 auto 1mm; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="barra"></div>
+    <div class="texto">
+      <div class="antetitulo">ENTORNOS INTELIGENTES · DTIC · TRABAJO 9 · CURSO 2026/27</div>
+      <h1>Detección de somnolencia por vídeo en un espejo inteligente</h1>
+      <div class="subtitulo">Una regla sobre el cierre de ojos frente a aprendizaje automático,
+        con validación por persona</div>
+      <div class="autores"><b>Grupo 3</b> — Dennis García Solera · Paulino Sanchiz Martínez</div>
+      <div class="afiliacion">Departamento de Tecnología Informática y Computación (DTIC) · Universidad de Alicante</div>
+    </div>
+    <div class="puntos">$puntos</div>
+  </header>
+
+  <section class="banda">
+    <div class="etiqueta">Arquitectura del servicio (procesado en el borde)</div>
+    <figure>
+      <img src="figuras/arquitectura.svg" alt="Diagrama de bloques del servicio">
+      <figcaption><b>Fig. 1</b> — Del vídeo al aviso. Todo ocurre en el espejo; solo el aviso al
+        contacto de confianza saldría de él (en la demo se simula).</figcaption>
+    </figure>
+  </section>
+
+  <main class="columnas">
+    <div class="columna">
+      <section>
+        <h2 class="naranja">Introducción y motivación</h2>
+        <p>Un espejo inteligente en casa de una persona mayor puede notar señales de
+          <b>somnolencia o fatiga marcada</b> (cierres de ojos largos, ojos entornados, bostezos)
+          y responder con prudencia: primero pregunta y, si no hay respuesta, avisa a alguien de
+          confianza. El reto es hacerlo <b>sin guardar imágenes</b> y con <b>pocas falsas alarmas</b>.</p>
+      </section>
+
+      <section>
+        <h2 class="naranja">Objetivos</h2>
+        <ul>
+          <li>Detectar <b>alerta frente a somnolencia</b> solo con puntos faciales (F1, sensibilidad).</li>
+          <li>Limitar las <b>falsas alarmas</b> con una decisión suavizada (falsas alarmas por hora, latencia del aviso).</li>
+          <li><b>Comparar</b> una regla de dos umbrales con un modelo clásico y una red GRU, con <b>validación por persona</b>.</li>
+          <li>Comprobar que el modelo <b>no aprende la cámara</b> (análisis de robustez).</li>
+          <li>Procesar <b>en el borde</b>, sin guardar imágenes.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Materiales y métodos</h2>
+        <ul>
+          <li><b>Indicadores</b> por fotograma con MediaPipe [4] a 10 fps: EAR (apertura de ojos) [2],
+            MAR (apertura de boca) y pose de la cabeza.</li>
+          <li><b>Calibración</b> con los 30 s iniciales de cada vídeo (EAR / su mediana).</li>
+          <li><b>Ventanas</b> de 60 s cada 15 s. <b>PERCLOS</b>: fracción de la ventana con el EAR
+            por debajo del 60 % de lo normal, una variante del PERCLOS original (P80, ojos cerrados
+            al menos un 80 %) [3]. Además, duración de los cierres, bostezos e inclinación.</li>
+          <li><b>Modelos</b>: método base (PERCLOS ≥ u₁ <i>o</i> cierre máximo ≥ u₂, umbrales
+            ajustados en entrenamiento), clásico (Random Forest o XGBoost, por validación
+            interna) y GRU sobre las secuencias.</li>
+          <li><b>Decisión suavizada</b>: aviso solo con $consecutivas ventanas positivas seguidas.</li>
+          <li><b>Protocolo</b>: validación cruzada por persona en 5 pliegues (nadie está a la vez en
+            entrenamiento y test). Base de comparación: el método base.</li>
+        </ul>
+      </section>
+
+      <section class="caja">
+        <div class="etiqueta">Dataset público</div>
+        <h3>UTA-RLDD · Real-Life Drowsiness Dataset [1]</h3>
+        <p>Personas grabadas con su propio móvil o webcam, como la cámara de un espejo, en estado
+          de alerta y de somnolencia (unos 10 min por vídeo), con 5 pliegues definidos por los
+          autores. Usamos <b>$n_personas personas</b> ($n_por_pliegue por pliegue) y
+          <b>$n_videos vídeos</b>; en cada parte se descarta la persona con el vídeo más distinto
+          en resolución o fps, para no aprender la cámara. Cara detectada en más del
+          $pct_cara_min % de los fotogramas de cada vídeo.</p>
+      </section>
+
+      <figure>
+        <img src="figuras/perclos_p33.svg" alt="PERCLOS y cierre máximo de p33">
+        <figcaption><b>Fig. 2</b> — Persona p33: PERCLOS y cierre máximo por ventana, con los
+          umbrales que aprendió el método base sin ella. Avisa si se supera cualquiera de los dos;
+          la zona naranja es donde el espejo avisa ($consecutivas ventanas seguidas). Un cierre
+          de 0,1 s indica que no hubo cierres.</figcaption>
+      </figure>
+    </div>
+
+    <div class="columna">
+      <section>
+        <h2>Experimentación y resultados</h2>
+        <div class="etiqueta">Resultados clave · método base</div>
+        <div class="claves">
+          <div class="clave"><div class="valor">$baseline_f1</div><div class="nombre">F1</div></div>
+          <div class="clave"><div class="valor">$baseline_sens</div><div class="nombre">sensibilidad</div></div>
+          <div class="clave"><div class="valor">$baseline_fa</div><div class="nombre">falsas alarmas<br>por hora</div></div>
+          <div class="clave"><div class="valor">$baseline_lat s</div><div class="nombre">latencia<br>del aviso</div></div>
+        </div>
+      </section>
+
+      <section>
+        <table>
+          <tr><th>Modelo</th><th>F1</th><th>Precisión</th><th>Sensib.</th><th>FA/h</th><th>Latencia</th></tr>
+          <tr><td class="m-base">Método base</td><td><b>$baseline_f1</b> ± $baseline_f1_desv</td><td>$baseline_prec</td><td>$baseline_sens</td><td>$baseline_fa</td><td>$baseline_lat s</td></tr>
+          <tr><td class="m-clasico">Modelo clásico</td><td><b>$clasico_f1</b> ± $clasico_f1_desv</td><td>$clasico_prec</td><td>$clasico_sens</td><td>$clasico_fa</td><td>$clasico_lat s</td></tr>
+          <tr><td class="m-gru">GRU ($n_semillas semillas)</td><td><b>$gru_f1</b> ± $gru_f1_desv</td><td>$gru_prec</td><td>$gru_sens</td><td>$gru_fa</td><td>$gru_lat s</td></tr>
+        </table>
+        <p class="nota">Media de los 5 pliegues (± desv. del F1 entre pliegues), umbral 0,5 y
+          $consecutivas ventanas seguidas. GRU: media de $n_semillas semillas (± desv. entre semillas).</p>
+        <p style="margin-top:2mm"><b>Robustez:</b> sin las 3 personas con cambio de cámara
+          (p08, p34, p41) y con el mismo test de $rob_personas personas, el F1 cambia
+          $rob_base (base), $rob_clasico (clásico) y $rob_gru ± $rob_gru_desv (GRU):
+          ningún modelo aprende la cámara.</p>
+      </section>
+
+      <figure>
+        <img src="figuras/confusion.svg" alt="Matrices de confusión">
+        <figcaption><b>Fig. 3</b> — Ventanas de test de los 5 pliegues, tras la decisión suavizada.
+          El clásico da menos falsas alarmas pero pierde más somnolencia. $fn_estructurales falsos
+          negativos son del diseño: las 2 primeras ventanas de cada vídeo no pueden avisar.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="figuras/curvas.svg" alt="Curvas de sensibilidad frente a falsas alarmas">
+        <figcaption><b>Fig. 4</b> — Recorriendo el umbral y las ventanas seguidas. Curvas
+          descriptivas (sobre el test). El punto grande evalúa todas las ventanas juntas, por eso
+          difiere en centésimas de la tabla (media por pliegue).</figcaption>
+      </figure>
+
+      <section>
+        <h2 class="naranja">Discusión y limitaciones</h2>
+        <ul>
+          <li><b>La regla sencilla gana:</b> con unas $ventanas_train ventanas de entrenamiento por
+            ronda, ni el clásico ni la GRU superan a dos umbrales. Por debajo de 4 FA/h, el
+            clásico conserva más sensibilidad ($curva_clasico_4) que la GRU
+            ($curva_gru_4_min–$curva_gru_4_max).</li>
+          <li><b>Falsas alarmas:</b> las $baseline_fa FA/h cuentan avisos nuevos; además, el sistema
+            está en estado de aviso el $pct_aviso_alerta % del tiempo de los vídeos de alerta (en el
+            espejo, una sola pregunta por racha, no una por ventana). En p31 el aviso no se apaga en
+            su vídeo de alerta: quizá ya tenía sueño, porque las etiquetas son autoevaluadas.</li>
+          <li><b>Evidente frente a sutil:</b> se falla más cuando solo se entornan los ojos
+            (F1 medio $baseline_f1_evidente → $baseline_f1_sutil en el base,
+            $clasico_f1_evidente → $clasico_f1_sutil en el clásico).</li>
+          <li><b>GRU inestable:</b> entre semillas, F1 de $gru_f1_min a $gru_f1_max.</li>
+          <li><b>La inclinación de la cabeza aporta poco:</b> al dormirse, la cabeza cae hacia
+            delante, atrás o de lado.</li>
+          <li><b>Limitaciones:</b> no hay personas mayores (20-59 años, media 25 [1]); somnolencia
+            autoevaluada y etiquetada por vídeo completo; el EAR no distingue ojos entornados de
+            mirar hacia abajo; la demo vuelve a preguntar si la somnolencia sigue tras una
+            confirmación.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="naranja">Conclusiones</h2>
+        <ul>
+          <li>Con pocos datos, <b>dos umbrales sobre el cierre de ojos</b> (F1 $baseline_f1)
+            superan al modelo clásico y a la GRU, y además se explican.</li>
+          <li>Los retos son las <b>falsas alarmas</b> y la <b>somnolencia sutil</b>; para un hogar
+            real harían falta datos de personas mayores y etiquetas por momento.</li>
+          <li>Es <b>apoyo, no diagnóstico</b>: el espejo pregunta primero y la persona decide.</li>
+        </ul>
+      </section>
+
+      <section class="privacidad">
+        <b>Privacidad por diseño:</b> el vídeo se procesa en el espejo y solo se conservan números
+        (EAR, MAR, ángulos de la cabeza); ninguna imagen se guarda ni sale. Los puntos faciales
+        reducen la información personal, pero no garantizan un anonimato total.
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="referencias">
+      <b>Referencias.</b>
+      [1] Ghoddoosian, R., Galib, M. y Athitsos, V. (2019). <i>A Realistic Dataset and Baseline
+      Temporal Model for Early Drowsiness Detection</i>. CVPR Workshops (UTA-RLDD). ·
+      [2] Soukupová, T. y Čech, J. (2016). <i>Real-Time Eye Blink Detection using Facial
+      Landmarks</i>. Computer Vision Winter Workshop (EAR). ·
+      [3] Dinges, D. F. y Grace, R. (1998). <i>PERCLOS: A Valid Psychophysiological Measure of
+      Alertness as Assessed by Psychomotor Vigilance</i>. FHWA-MCRT-98-006. ·
+      [4] Google. <i>MediaPipe Face Landmarker</i>.
+    </div>
+    <div class="qr"><img src="figuras/qr.svg" alt="QR al repositorio">github.com/dgsolera-ai/p3-somnolencia</div>
+  </footer>
+</div>
+</body>
+</html>
