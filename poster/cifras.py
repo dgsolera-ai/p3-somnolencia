@@ -66,7 +66,8 @@ def cifras():
     sv = decision_suavizada(preds, 0.5, cfg["ventanas_consecutivas"])
     n_somn = sv.loc[sv["clase"] == 10, "persona"].nunique()
     c["fn_estructurales"] = str((cfg["ventanas_consecutivas"] - 1) * n_somn)
-    alerta = sv[sv["clase"] == 0].groupby("persona")["aviso"].mean()
+    # Todas las ventanas de alerta juntas (= FP / (VN + FP) de la matriz de la Fig. 3).
+    alerta = sv.loc[sv["clase"] == 0, "aviso"]
     c["pct_aviso_alerta"] = coma(100 * alerta.mean(), 0)
 
     # Robustez (mismo test de 22 personas)

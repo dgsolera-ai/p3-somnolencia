@@ -78,7 +78,14 @@ def recalculos():
     print(f"  media por persona de la fracción de ventanas con aviso: {100 * por_persona.mean():.2f} %"
           f"  ({len(por_persona)} personas)")
     print(f"  todas las ventanas de alerta juntas: {int(alerta['aviso'].sum())}/{len(alerta)}"
-          f" = {100 * alerta['aviso'].mean():.2f} %")
+          f" = {100 * alerta['aviso'].mean():.2f} %  <- la cifra del póster")
+    # Comprobación: el póster usa la cuenta conjunta, que es FP / (VN + FP) de la Fig. 3.
+    t = pd.crosstab(sv["clase"], sv["aviso"])
+    fp_vn = t.loc[0, 1] / (t.loc[0, 0] + t.loc[0, 1])
+    en_poster = cifras()["pct_aviso_alerta"]
+    assert coma(100 * fp_vn, 0) == coma(100 * alerta["aviso"].mean(), 0) == en_poster, \
+        f"el tiempo en aviso del póster ({en_poster} %) no coincide con FP/(VN+FP) = {100 * fp_vn:.2f} %"
+    print(f"  comprobado: {en_poster} % = FP / (VN + FP) de la Fig. 3 = {t.loc[0, 1]}/{t.loc[0].sum()}")
 
     pp = pd.read_csv("results/por_persona.csv")
     print("\nF1 medio por tipo de somnolencia (results/por_persona.csv; evidente = cierre máximo"
