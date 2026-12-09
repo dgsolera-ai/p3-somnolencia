@@ -11,9 +11,14 @@ Escribe:
   results/preds_xgb.csv       XGBoost en todas las rondas (para el póster)
   results/importancia_clasico.csv   qué características pesan más
 
+Con --excluir (análisis de robustez) solo escribe results/preds_clasico_robusto.csv.
+
 Uso (desde la raíz del repositorio):
     python -m src.modelos.clasico
+    python -m src.modelos.clasico --excluir p08 p34 p41
 """
+import argparse
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -51,10 +56,18 @@ def f1_interno(nombre, X, y, personas, semilla):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--excluir", nargs="*", default=[], help="personas a quitar (análisis de robustez)")
+    args = ap.parse_args()
+
     cfg = leer_config()
     semilla = cfg["semilla"]
     ventanas = caracteristicas_ventanas(cargar_features(), cfg)
-    ventanas = ventanas[ventanas["clase"].isin(cfg["clases_principal"])].reset_index(drop=True)
+    ventanas = ventanas[ventanas["clase"].isin(cfg["clases_principal"])]
+    if args.excluir:
+        ventanas = ventanas[~ventanas["persona"].isin(args.excluir)]
+        print(f"Excluidas: {', '.join(args.excluir)}")
+    ventanas = ventanas.reset_index(drop=True)
     columnas = [c for c in ventanas.columns if c not in META]
     y_todas = (ventanas["clase"] == 10).astype(int)
 
@@ -80,6 +93,12 @@ def main():
                 preds["clasico"].append(salida)
             if nombre == "rf":
                 importancias.append(pd.Series(modelo.feature_importances_, index=columnas))
+
+    if args.excluir:
+        robusto = pd.concat(preds["clasico"], ignore_index=True)
+        print(f"\nPredicciones guardadas en {guardar_preds(robusto, 'clasico_robusto')}\n")
+        print(evaluar_por_pliegue(robusto, cfg).to_string())
+        return
 
     for nombre, partes in preds.items():
         guardar_preds(pd.concat(partes, ignore_index=True), nombre)
