@@ -17,16 +17,19 @@ MM = 1 / 25.4                 # pulgadas por milímetro
 ANCHO_COLUMNA = 178 * MM
 ANCHO_TOTAL = 380 * MM
 
-# Paleta: un color por modelo y dos de apoyo. Los mismos en todas las figuras y en el póster.
-AZUL = "#1f6fb8"       # método base · captura
-NARANJA = "#e07b1a"    # modelo clásico · procesado y decisión
-VERDE = "#2e8b57"      # GRU · respuesta del espejo
+# Paleta: cada color significa UN modelo, en todas las figuras y en el póster. Elegida para
+# distinguirse también con deuteranopía, protanopía y tritanopía (ΔE mínimo ≈ 36, Machado 2009).
+# Todo lo que no es un modelo (diagrama, umbrales, ejes) va en neutros.
+VERDE_AZULADO = "#1a8a8a"   # método base
+CORAL = "#e8684a"           # modelo clásico
+INDIGO = "#2f3e8f"          # GRU
+PIZARRA = "#12303a"         # neutro oscuro: cabecera, bloques del diagrama
 TINTA = "#1f2937"
 GRIS = "#6b7280"
 GRIS_CLARO = "#d1d5db"
 FONDO = "#f3f6f9"
 
-COLOR_MODELO = {"baseline": AZUL, "clasico": NARANJA, "gru": VERDE}
+COLOR_MODELO = {"baseline": VERDE_AZULADO, "clasico": CORAL, "gru": INDIGO}
 NOMBRE_MODELO = {"baseline": "Método base", "clasico": "Modelo clásico", "gru": "GRU (5 semillas)"}
 
 TEXTO = 16      # pt: lo mínimo que se lee a 1-2 m

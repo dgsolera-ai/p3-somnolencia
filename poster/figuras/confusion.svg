@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-09T17:06:44.836424</dc:date>
+    <dc:date>2026-12-09T17:10:50.320828</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -37,9 +37,9 @@ L 55.94082 36.557031
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#p18b0120e66)">
+   <g clip-path="url(#p92b3fe7923)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAAKEAAACiCAYAAAApxa0YAAAB1UlEQVR4nO3UQQ3CUABEwbZBCmqQg4teMNOkIpDQgAUsFBE9vPxkRsEeXnZ+f3/nxCXrdtQThrbUA0CE5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5G6v/VNvGN7zca8nDM0TkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhuT9/Hwnwk18aNAAAAABJRU5ErkJggg==" id="image2245dc4205" transform="scale(1 -1) translate(0 -116.64)" x="56.16" y="-36.7233" width="115.92" height="116.64"/>
+iVBORw0KGgoAAAANSUhEUgAAAKEAAACiCAYAAAApxa0YAAAB0ElEQVR4nO3UsQ0CMQAEQUCU5bZo4ZPvynJCHV8IFPHBytJMBRes7vm9rt+DW4456wlbe9UDQITkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTkREhOhORESE6E5ERIToTk3uda9YbtfcaoJ2zNE5ITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITITkRkhMhORGSEyE5EZITIbk/yXcJ3sNVkF8AAAAASUVORK5CYII=" id="imageaf7975756c" transform="scale(1 -1) translate(0 -116.64)" x="56.16" y="-36.7233" width="115.92" height="116.64"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -832,7 +832,7 @@ z
    </g>
    <g id="text_14">
     <!-- Método base -->
-    <g style="fill: #1f6fb8" transform="translate(55.795179 24.557031) scale(0.2 -0.2)">
+    <g style="fill: #1a8a8a" transform="translate(55.795179 24.557031) scale(0.2 -0.2)">
      <defs>
       <path id="Roboto-Bold-32" d="M 2800 1250 
 L 3966 4550 
@@ -1088,9 +1088,9 @@ L 219.042942 36.557031
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#p003f8170ff)">
+   <g clip-path="url(#p639d6e1d1f)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAAKIAAACiCAYAAADC8hYbAAAB7ElEQVR4nO3UMQ0CQQAF0YUgAW84I8EBQq6gQQMeoKE7RFDsbPKegl9M/uHzvO+Dv3xfj9kTlnecPQDGECIRQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIwum93WZvWN75cp09YXkekQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCT8ADonCpwgazCtAAAAAElFTkSuQmCC" id="image2051980f7e" transform="scale(1 -1) translate(0 -116.64)" x="218.88" y="-36.7233" width="116.64" height="116.64"/>
+iVBORw0KGgoAAAANSUhEUgAAAKIAAACiCAYAAADC8hYbAAAB60lEQVR4nO3UMQ0CQQAF0YUgAI2IwBY9uRoFVPiAguYQQbGzyXsKfjH5h8/jvg/+8n09Z09Y3nH2ABhDiEQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJp/d2m71heefLdfaE5XlEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkiBEEoRIghBJECIJQiRBiCQIkQQhkvADyzEKq86M+NkAAAAASUVORK5CYII=" id="image4f1ce478a1" transform="scale(1 -1) translate(0 -116.64)" x="218.88" y="-36.7233" width="116.64" height="116.64"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_3">
@@ -1327,7 +1327,7 @@ z
    </g>
    <g id="text_25">
     <!-- Modelo clásico -->
-    <g style="fill: #e07b1a" transform="translate(209.114488 24.557031) scale(0.2 -0.2)">
+    <g style="fill: #e8684a" transform="translate(209.114488 24.557031) scale(0.2 -0.2)">
      <defs>
       <path id="Roboto-Bold-51" d="M 1303 4800 
 L 1303 0 
@@ -1583,10 +1583,10 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p18b0120e66">
+  <clipPath id="p92b3fe7923">
    <rect x="55.94082" y="36.557031" width="116.464968" height="116.464968"/>
   </clipPath>
-  <clipPath id="p003f8170ff">
+  <clipPath id="p639d6e1d1f">
    <rect x="219.042942" y="36.557031" width="116.464968" height="116.464968"/>
   </clipPath>
  </defs>

@@ -6,9 +6,9 @@
 <style>
   @page { size: 420mm 594mm; margin: 0; }
   :root {
-    --base: #1f6fb8; --clasico: #e07b1a; --gru: #2e8b57;   /* un color por modelo, como en las figuras */
-    --oscuro: #1f2937; --tinta: #1f2937; --gris: #6b7280; --linea: #d1d5db; --fondo: #f3f6f9;
-    --cuerpo: 17pt;
+    --base: #1a8a8a; --clasico: #e8684a; --gru: #2f3e8f;   /* un color por modelo, como en las figuras */
+    --oscuro: #12303a; --tinta: #1f2937; --gris: #6b7280; --linea: #d1d5db; --fondo: #f3f6f9;
+    --cuerpo: 16pt;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: white; }
@@ -25,7 +25,7 @@
   h1 { text-wrap: balance; font-size: 46pt; line-height: 1.08; font-weight: 900; margin: 2.5mm 0 2.5mm; }
   .subtitulo { font-size: 23pt; font-weight: 500; color: #e5e7eb; white-space: nowrap; }
   .autores { font-size: 20pt; margin-top: 4mm; }
-  .afiliacion { font-size: 17pt; color: #cbd5e1; }
+  .afiliacion { color: #cbd5e1; }
 
   /* Secciones */
   h2 { font-size: 26pt; font-weight: 700; border-left: 2.2mm solid var(--oscuro); padding-left: 4mm;
@@ -53,7 +53,7 @@
   td { text-align: right; padding: 1.6mm 2.5mm; border-bottom: 0.3mm solid var(--linea);
        font-variant-numeric: tabular-nums; }
   th:first-child, td:first-child { text-align: left; }
-  tr.destacada td { background: #e8f0f8; font-weight: 700; font-size: 17pt; }
+  tr.destacada td { background: #e3f1f1; font-weight: 700; }
   .m-base { color: var(--base); font-weight: 700; }
   .m-clasico { color: var(--clasico); font-weight: 700; }
   .m-gru { color: var(--gru); font-weight: 700; }
@@ -75,16 +75,15 @@
     <div class="antetitulo">ENTORNOS INTELIGENTES · DTIC · TRABAJO 9 · CURSO 2026/27</div>
     <h1>Detección de somnolencia por vídeo en un espejo inteligente</h1>
     <div class="subtitulo">Dos umbrales frente a aprendizaje automático, con validación por persona</div>
-    <div class="autores"><b>Grupo 3</b> — Dennis García Solera · Paulino Sanchiz Martínez</div>
-    <div class="afiliacion">Departamento de Tecnología Informática y Computación (DTIC) · Universidad de Alicante</div>
+    <div class="autores"><b>Grupo 3</b> — Dennis García Solera · Paulino Sanchiz Martínez
+      <span class="afiliacion">· DTIC · Universidad de Alicante</span></div>
   </header>
 
   <div class="contenido">
   <section class="banda">
-    <div class="etiqueta">Arquitectura del servicio (procesado en el borde)</div>
+    <div class="etiqueta">Fig. 1 · Arquitectura del servicio (procesado en el borde)</div>
     <figure>
-      <img src="figuras/arquitectura.svg" alt="Diagrama de bloques del servicio">
-      <figcaption><b>Fig. 1</b> — Todo ocurre en el espejo; solo saldría el aviso al contacto (simulado en la demo).</figcaption>
+      <img src="figuras/arquitectura.svg" alt="Fig. 1: diagrama de bloques del servicio">
     </figure>
   </section>
 
@@ -103,7 +102,7 @@
         <ul>
           <li>Detectar <b>alerta frente a somnolencia</b> con puntos faciales.</li>
           <li>Limitar las <b>falsas alarmas</b> (FA/h) y la latencia del aviso.</li>
-          <li><b>Comparar</b> una regla, un modelo clásico y una GRU.</li>
+          <li><b>Comparar</b> una regla, un modelo clásico y una GRU, y comprobar que no aprenden la cámara.</li>
         </ul>
       </section>
 
@@ -167,8 +166,7 @@
         <h2>Discusión y limitaciones</h2>
         <ul>
           <li><b>La regla gana:</b> con unas 1.500 ventanas de entrenamiento por ronda,
-            ni el clásico ni la GRU la superan. Recorriendo umbrales, por debajo de 4 FA/h el clásico
-            conserva más sensibilidad (0,61) que la GRU (0,32–0,55).</li>
+            ni el clásico ni la GRU la superan.</li>
           <li><b>Falsas alarmas:</b> las 9,5 FA/h cuentan avisos nuevos; el sistema está
             en aviso el 25 % del tiempo de los vídeos de alerta (en el espejo, una
             pregunta por racha). En p31 no se apaga: quizá ya tenía sueño (etiquetas autoevaluadas).</li>

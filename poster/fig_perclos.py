@@ -70,9 +70,9 @@ def main():
             ax = ejes[fila, col]
             for ti, a in zip(t, d["aviso"]):
                 if a:
-                    ax.axvspan(ti - paso / 2, ti + paso / 2, color=estilo.NARANJA, alpha=0.22, lw=0)
+                    ax.axvspan(ti - paso / 2, ti + paso / 2, color=estilo.VERDE_AZULADO, alpha=0.22, lw=0)
             y = d[columna].clip(lower=CIERRE_MIN) if fila == 1 else d[columna]
-            ax.plot(t, y, color=estilo.AZUL, lw=2.5, marker="o", ms=4)
+            ax.plot(t, y, color=estilo.PIZARRA, lw=2.5, marker="o", ms=4)
             ax.axhline(umbral, color=estilo.TINTA, ls="--", lw=2)
             if col == 1:      # el valor del umbral, fuera del panel, a la derecha
                 ax.text(1.02, umbral, etiqueta, transform=ax.get_yaxis_transform(), ha="left",
@@ -94,7 +94,7 @@ def main():
         ax.set_xlim(0, 11)
     fig.legend(handles=[plt.Line2D([], [], color=estilo.TINTA, ls="--", lw=2,
                                    label=f"umbral del pliegue {pliegue}"),
-                        Patch(color=estilo.NARANJA, alpha=0.35, label="el espejo avisa")],
+                        Patch(color=estilo.VERDE_AZULADO, alpha=0.35, label="el método base avisa")],
                loc="outside lower center", ncol=2, fontsize=estilo.TEXTO)
     estilo.guardar(fig, f"perclos_{args.persona}")
 
