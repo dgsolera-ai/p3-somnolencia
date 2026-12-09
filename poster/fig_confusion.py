@@ -30,7 +30,7 @@ def matriz(modelo, cfg):
 def main():
     estilo.aplicar()
     cfg = leer_config()
-    fig, ejes = plt.subplots(1, 2, figsize=(estilo.ANCHO_COLUMNA, 92 * estilo.MM),
+    fig, ejes = plt.subplots(1, 2, figsize=(132 * estilo.MM, 74 * estilo.MM),
                              layout="constrained")
     for ax, modelo in zip(ejes, MODELOS):
         m = matriz(modelo, cfg)
@@ -48,7 +48,7 @@ def main():
                         color="white" if oscuro else estilo.GRIS)
         ax.set_title(estilo.NOMBRE_MODELO[modelo], color=color, loc="center")
         ax.set_xticks([0, 1], ["Sin aviso", "Aviso"])
-        ax.set_yticks([0, 1], CLASES if ax is ejes[0] else ["", ""],
+        ax.set_yticks([0, 1], ["Alerta", "Somnol."] if ax is ejes[0] else ["", ""],
                       rotation=90, va="center")
         ax.tick_params(length=0)
         ax.grid(False)
@@ -56,7 +56,7 @@ def main():
             lado.set_visible(False)
         print(f"{modelo}: VN={m[0, 0]} FP={m[0, 1]} FN={m[1, 0]} VP={m[1, 1]}")
     ejes[0].set_ylabel("Vídeo real")
-    fig.supxlabel("Decisión del espejo (3 ventanas seguidas)", fontsize=estilo.EJES)
+    fig.supxlabel("Decisión del espejo", fontsize=estilo.EJES)
     estilo.guardar(fig, "confusion")
 
 

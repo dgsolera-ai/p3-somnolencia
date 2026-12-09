@@ -12,8 +12,8 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from poster import estilo
 
-ANCHO, ALTO = 380, 100         # mm
-Y0, ALTO_BLOQUE = 26, 60       # base y altura de los bloques
+ANCHO, ALTO = 380, 96          # mm
+Y0, ALTO_BLOQUE = 26, 58       # base y altura de los bloques
 CUERPO = 16                    # pt del texto de los bloques
 
 BLOQUES = [
@@ -49,7 +49,7 @@ def main():
                                     fc="white", ec=color, lw=3))
         ax.text(x + ancho / 2, Y0 + ALTO_BLOQUE - 4, titulo, ha="center", va="top", fontsize=19,
                 fontweight="bold", color=color, linespacing=1.0)
-        ax.text(x + ancho / 2, Y0 + ALTO_BLOQUE - 22.5, texto, ha="center", va="top",
+        ax.text(x + ancho / 2, Y0 + ALTO_BLOQUE - 20.5, texto, ha="center", va="top",
                 fontsize=CUERPO, color=estilo.TINTA, linespacing=1.2)
         centros.append((x, x + ancho))
         x += ancho + hueco

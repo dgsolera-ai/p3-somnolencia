@@ -18,21 +18,10 @@ import qrcode
 import qrcode.image.svg
 from playwright.sync_api import sync_playwright
 
-from poster import estilo
 from poster.cifras import cifras
 
 CARPETA = Path("poster")
 REPOSITORIO = "https://github.com/dgsolera-ai/p3-somnolencia"
-
-
-def puntos(filas=3, columnas=9):
-    """Motivo gráfico de la cabecera: puntos que pasan del naranja al azul."""
-    def mezcla(t):
-        a = [int(estilo.NARANJA[i:i + 2], 16) for i in (1, 3, 5)]
-        b = [int(estilo.AZUL[i:i + 2], 16) for i in (1, 3, 5)]
-        return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
-    return "".join(f'<i style="background:{mezcla(c / (columnas - 1))};opacity:{0.55 + 0.2 * f}"></i>'
-                   for f in range(filas) for c in range(columnas))
 
 
 def generar_qr():
@@ -50,7 +39,7 @@ def comprobar(pagina):
 def main():
     generar_qr()
     plantilla = Template((CARPETA / "plantilla.html").read_text(encoding="utf-8"))
-    html = plantilla.substitute(cifras(), puntos=puntos())
+    html = plantilla.substitute(cifras())
     destino = CARPETA / "poster.html"
     destino.write_text(html, encoding="utf-8")
 

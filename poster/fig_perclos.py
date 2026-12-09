@@ -55,7 +55,7 @@ def main():
     regla = aplicar_regla(datos, u_perclos, u_cierre)
     assert (regla == datos["prob_somnolencia"]).all(), "los umbrales no reproducen preds_baseline.csv"
 
-    fig, ejes = plt.subplots(2, 2, figsize=(estilo.ANCHO_COLUMNA, 125 * estilo.MM), sharex=True,
+    fig, ejes = plt.subplots(2, 2, figsize=(estilo.ANCHO_COLUMNA, 110 * estilo.MM), sharex=True,
                              sharey="row", layout="constrained",
                              gridspec_kw={"height_ratios": [1.15, 1]})
     for col, (clase, titulo) in enumerate([(0, "Alerta"), (10, "Somnolencia")]):
@@ -84,7 +84,7 @@ def main():
     tope = max(0.4, datos["perclos"].max() * 1.05)
     ejes[0, 0].set_ylim(0, tope)
     ejes[0, 0].yaxis.set_major_formatter(lambda v, _: estilo.coma(v, 2).rstrip("0").rstrip(","))
-    ejes[1, 0].set_ylabel("Cierre máx. (s)")
+    ejes[1, 0].set_ylabel("Cierre (s)")
     ejes[1, 0].set_yscale("log")
     ejes[1, 0].set_ylim(CIERRE_MIN, 70)
     ejes[1, 0].set_yticks([0.1, 1, 10, 60], ["0,1", "1", "10", "60"])
