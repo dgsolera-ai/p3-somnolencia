@@ -14,7 +14,11 @@ Uso (desde la raíz del repositorio):
 from pathlib import Path
 from string import Template
 
+import argparse
+
 import qrcode
+import argparse
+
 import qrcode.image.svg
 from playwright.sync_api import sync_playwright
 
@@ -37,10 +41,16 @@ def comprobar(pagina):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--plantilla", default="plantilla.html")
+    ap.add_argument("--salida", default="poster", help="nombre de los ficheros .html y .pdf")
+    ap.add_argument("--acento", default="#d8b4fe", help="color de acento (plantillas que lo usan)")
+    args = ap.parse_args()
+
     generar_qr()
-    plantilla = Template((CARPETA / "plantilla.html").read_text(encoding="utf-8"))
-    html = plantilla.substitute(cifras())
-    destino = CARPETA / "poster.html"
+    plantilla = Template((CARPETA / args.plantilla).read_text(encoding="utf-8"))
+    html = plantilla.substitute(cifras(), acento=args.acento)
+    destino = CARPETA / f"{args.salida}.html"
     destino.write_text(html, encoding="utf-8")
 
     with sync_playwright() as p:
@@ -49,11 +59,11 @@ def main():
         pagina.goto(destino.resolve().as_uri())
         pagina.wait_for_load_state("networkidle")
         problemas = comprobar(pagina)
-        pagina.pdf(path=str(CARPETA / "poster.pdf"), width="420mm", height="594mm",
+        pagina.pdf(path=str(CARPETA / f"{args.salida}.pdf"), width="420mm", height="594mm",
                    print_background=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
         navegador.close()
 
-    print(f"Guardado {CARPETA / 'poster.pdf'}")
+    print(f"Guardado {CARPETA / args.salida}.pdf")
     for problema in problemas:
         print("Aviso, no cabe:", problema)
 

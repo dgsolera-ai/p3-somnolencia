@@ -38,7 +38,7 @@ def main():
 
     hueco = (ANCHO - 8 - sum(b[0] for b in BLOQUES)) / (len(BLOQUES) - 1)
     # Recinto del borde: todo el procesado ocurre dentro del espejo.
-    ax.add_patch(FancyBboxPatch((1.5, 9), ANCHO - 3, ALTO - 10, boxstyle="round,pad=0,rounding_size=4",
+    ax.add_patch(FancyBboxPatch((1.5, 9), ANCHO - 3, ALTO - 10, boxstyle="round,pad=0,rounding_size=8",
                                 fc=estilo.FONDO, ec=estilo.GRIS, lw=1.8, ls=(0, (6, 4))))
     ax.text(8, ALTO - 5.5, "DENTRO DEL ESPEJO (EN EL BORDE) · SOLO SE CONSERVAN NÚMEROS · NINGUNA IMAGEN SE GUARDA NI SALE",
             fontsize=CUERPO, fontweight="bold", color=estilo.GRIS, va="center")
@@ -46,7 +46,7 @@ def main():
     x = 4
     centros = []
     for ancho, color, titulo, texto in BLOQUES:
-        ax.add_patch(FancyBboxPatch((x, Y0), ancho, ALTO_BLOQUE, boxstyle="round,pad=0,rounding_size=3",
+        ax.add_patch(FancyBboxPatch((x, Y0), ancho, ALTO_BLOQUE, boxstyle="round,pad=0,rounding_size=6",
                                     fc="white", ec=color, lw=3))
         ax.text(x + ancho / 2, Y0 + ALTO_BLOQUE - 4, titulo, ha="center", va="top", fontsize=19,
                 fontweight="bold", color=color, linespacing=1.0)
