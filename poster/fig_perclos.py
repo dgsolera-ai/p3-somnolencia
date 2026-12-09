@@ -55,7 +55,7 @@ def main():
     regla = aplicar_regla(datos, u_perclos, u_cierre)
     assert (regla == datos["prob_somnolencia"]).all(), "los umbrales no reproducen preds_baseline.csv"
 
-    fig, ejes = plt.subplots(2, 2, figsize=(estilo.ANCHO_COLUMNA, 110 * estilo.MM), sharex=True,
+    fig, ejes = plt.subplots(2, 2, figsize=(estilo.ANCHO_COLUMNA, 86 * estilo.MM), sharex=True,
                              sharey="row", layout="constrained",
                              gridspec_kw={"height_ratios": [1.15, 1]})
     for col, (clase, titulo) in enumerate([(0, "Alerta"), (10, "Somnolencia")]):
@@ -90,12 +90,14 @@ def main():
     ejes[1, 0].set_yticks([0.1, 1, 10, 60], ["0,1", "1", "10", "60"])
     ejes[1, 0].minorticks_off()
     for ax in ejes[1]:
-        ax.set_xlabel("tiempo (min)")
         ax.set_xlim(0, 11)
-    fig.legend(handles=[plt.Line2D([], [], color=estilo.TINTA, ls="--", lw=2,
-                                   label=f"umbral del pliegue {pliegue}"),
-                        Patch(color=estilo.VERDE_AZULADO, alpha=0.35, label="el método base avisa")],
-               loc="outside lower center", ncol=2, fontsize=estilo.TEXTO)
+    fig.supxlabel("tiempo (min)", fontsize=estilo.EJES)
+    # La leyenda va en el hueco del panel de alerta (su PERCLOS queda pegado a 0).
+    ejes[0, 0].legend(handles=[plt.Line2D([], [], color=estilo.TINTA, ls="--", lw=2,
+                                          label="umbral"),
+                               Patch(color=estilo.VERDE_AZULADO, alpha=0.35, label="aviso")],
+                      loc="upper center", ncol=2, fontsize=estilo.TEXTO, frameon=True, columnspacing=1.2, facecolor="white",
+                      edgecolor="none", framealpha=0.75, handlelength=1.4, borderaxespad=0.1, borderpad=0.2)
     estilo.guardar(fig, f"perclos_{args.persona}")
 
 

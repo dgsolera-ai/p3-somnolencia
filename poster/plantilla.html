@@ -15,14 +15,14 @@
   body { font-family: "Roboto", sans-serif; color: var(--tinta); font-size: var(--cuerpo);
          line-height: 1.3; }
   .pagina { width: 420mm; height: 594mm; display: flex; flex-direction: column; overflow: hidden; }
-  .contenido { flex: 1; display: flex; flex-direction: column; gap: 5mm; padding: 6mm 16mm 9mm;
+  .contenido { flex: 1; display: flex; flex-direction: column; gap: 4mm; padding: 5mm 16mm 7mm;
                min-height: 0; }
   b, strong { font-weight: 700; }
 
   /* Cabecera: fondo oscuro a todo el ancho */
-  .cabecera { background: var(--oscuro); color: white; padding: 8mm 16mm 7mm; }
+  .cabecera { background: var(--oscuro); color: white; padding: 7mm 16mm 6mm; }
   .antetitulo { font-size: 17pt; font-weight: 700; letter-spacing: 0.22em; color: #cbd5e1; }
-  h1 { text-wrap: balance; font-size: 46pt; line-height: 1.08; font-weight: 900; margin: 2.5mm 0 2.5mm; }
+  h1 { text-wrap: balance; font-size: 46pt; line-height: 1.05; font-weight: 900; margin: 1.5mm 0 1.5mm; }
   .subtitulo { font-size: 23pt; font-weight: 500; color: #e5e7eb; white-space: nowrap; }
   .autores { font-size: 20pt; margin-top: 4mm; }
   .afiliacion { color: #cbd5e1; }
@@ -34,7 +34,7 @@
               text-transform: uppercase; margin-bottom: 1.5mm; }
   .banda img { width: 100%; display: block; }
   .columnas { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; min-height: 0; }
-  .columna { display: flex; flex-direction: column; gap: 4.5mm; min-height: 0; overflow: hidden; }
+  .columna { display: flex; flex-direction: column; gap: 3.5mm; min-height: 0; overflow: hidden; }
   ul { padding-left: 6mm; }
   li { margin-bottom: 0.8mm; }
   li::marker { color: var(--gris); }
@@ -43,9 +43,9 @@
   figcaption { font-size: 15pt; color: var(--gris); font-style: italic; line-height: 1.25;
                margin-top: 1.5mm; }
   figcaption b { color: var(--tinta); font-style: normal; }
-  .nota { font-size: 15pt; color: var(--gris); line-height: 1.25; margin-top: 1.5mm; }
+  .nota { font-size: 15pt; color: var(--gris); line-height: 1.25; margin-top: 1mm; letter-spacing: -0.01em; }
 
-  .caja { background: var(--fondo); border: 0.4mm solid #e5e7eb; border-radius: 4mm; padding: 3.5mm 5mm; }
+  .caja { background: var(--fondo); border: 0.4mm solid #e5e7eb; border-radius: 4mm; padding: 2.5mm 5mm; }
   .caja h3 { font-size: 21pt; line-height: 1.15; margin-bottom: 1mm; }
 
   table { width: 100%; border-collapse: collapse; font-size: 16pt; }
@@ -58,14 +58,13 @@
   .m-clasico { color: var(--clasico); font-weight: 700; }
   .m-gru { color: var(--gru); font-weight: 700; }
 
-  .privacidad { background: #eef2f7; border: 0.5mm solid var(--oscuro); border-left-width: 2.2mm;
-                border-radius: 4mm; padding: 3.5mm 5mm; }
+  .privacidad { border-left: 2.2mm solid var(--oscuro); padding: 0.5mm 0 0.5mm 4mm; margin-top: 2mm; }
 
   .pie { display: grid; grid-template-columns: 1fr auto; gap: 10mm; align-items: end;
-         border-top: 0.4mm solid var(--linea); padding-top: 3mm; }
+         border-top: 0.4mm solid var(--linea); padding-top: 2.5mm; }
   .referencias { font-size: 14pt; line-height: 1.28; }
   .qr { text-align: center; font-size: 14pt; color: var(--gris); }
-  .qr img { width: 32mm; height: 32mm; display: block; margin: 0 auto 1mm; }
+  .qr img { width: 28mm; height: 28mm; display: block; margin: 0 auto 1mm; }
 </style>
 </head>
 <body>
@@ -84,6 +83,8 @@
     <div class="etiqueta">Fig. 1 · Arquitectura del servicio (procesado en el borde)</div>
     <figure>
       <img src="figuras/arquitectura.svg" alt="Fig. 1: diagrama de bloques del servicio">
+      <p class="privacidad"><b>Privacidad por diseño:</b> los puntos faciales reducen la información
+        personal, pero no garantizan un anonimato total.</p>
     </figure>
   </section>
 
@@ -91,10 +92,9 @@
     <div class="columna">
       <section>
         <h2>Introducción y motivación</h2>
-        <p>Un espejo inteligente en casa de una persona mayor puede notar señales de
-          <b>somnolencia o fatiga marcada</b> (cierres de ojos largos, ojos entornados, bostezos)
-          y responder con prudencia: primero pregunta y, si no hay respuesta, avisa a alguien de
-          confianza. El reto: <b>sin guardar imágenes</b> y con <b>pocas falsas alarmas</b>.</p>
+        <p>Un espejo en casa de una persona mayor puede notar <b>somnolencia</b> (cierres de ojos
+          largos, ojos entornados) y responder con prudencia: pregunta y, si no hay respuesta,
+          avisa a alguien de confianza; <b>sin guardar imágenes</b> y con <b>pocas falsas alarmas</b>.</p>
       </section>
 
       <section>
@@ -117,25 +117,24 @@
           <li><b>Aviso</b> solo con $consecutivas ventanas positivas seguidas.</li>
           <li><b>Validación por persona</b> en 5 pliegues.</li>
         </ul>
-        <p class="nota">* PERCLOS: fracción de la ventana con el EAR por debajo del 60 % de lo
-          normal; variante del original (P80, ojos cerrados al menos un 80 %) [3].</p>
+        <p class="nota">* PERCLOS: % de la ventana con el EAR &lt; 60 % de lo normal (variante del P80 [3]).</p>
       </section>
 
       <section class="caja">
         <div class="etiqueta">Dataset público</div>
         <h3>UTA-RLDD · Real-Life Drowsiness Dataset [1]</h3>
-        <p>60 personas que se grabaron con su propio móvil o webcam, como la cámara de un espejo,
-          alerta y con somnolencia (unos 10 min por vídeo), en 5 pliegues de los autores. Usamos
-          <b>$n_personas de las 60</b> ($n_por_pliegue por pliegue) y <b>$n_videos vídeos</b>;
-          en cada parte se descarta a la persona con el vídeo más distinto en resolución o fps.
-          Cara detectada en más del $pct_cara_min % de los fotogramas.</p>
+        <p>60 personas grabadas con su móvil o webcam (como un espejo), alerta y con somnolencia,
+          ~10 min por vídeo, en 5 pliegues de los autores. Usamos <b>$n_personas de las 60</b>
+          ($n_por_pliegue por pliegue, <b>$n_videos vídeos</b>), descartando en cada parte a la
+          persona con el vídeo más distinto en resolución o fps. Cara detectada en más del
+          $pct_cara_min % de los fotogramas.</p>
       </section>
 
       <figure>
         <img src="figuras/perclos_p33.svg" alt="PERCLOS y cierre máximo de p33">
-        <figcaption><b>Fig. 2</b> — Persona p33, con los umbrales que aprendió el método base sin
-          ella: avisa si se supera cualquiera de los dos. Un cierre de 0,1 s indica que no hubo
-          cierres.</figcaption>
+        <figcaption><b>Fig. 2</b> — p33, con los umbrales del método base aprendidos sin ella;
+          avisa si se supera cualquiera de los dos. Eje del cierre en escala logarítmica:
+          0,1 s = ningún cierre.</figcaption>
       </figure>
     </div>
 
@@ -148,10 +147,10 @@
           <tr><td class="m-clasico">Modelo clásico</td><td>$clasico_f1 ± $clasico_f1_desv</td><td>$clasico_prec</td><td>$clasico_sens</td><td>$clasico_fa</td><td>$clasico_lat s</td></tr>
           <tr><td class="m-gru">GRU ($n_semillas semillas)</td><td>$gru_f1 ± $gru_f1_desv</td><td>$gru_prec</td><td>$gru_sens</td><td>$gru_fa</td><td>$gru_lat s</td></tr>
         </table>
-        <p class="nota">Media de los 5 pliegues (± desv. del F1 entre pliegues), umbral 0,5 y
-          $consecutivas ventanas seguidas. GRU: media de $n_semillas semillas (± desv. entre semillas).</p>
-        <p style="margin-top:1.5mm"><b>Robustez:</b> sin las 3 personas con cambio de cámara y con
-          el mismo test ($rob_personas personas), el F1 cambia $rob_base (base), $rob_clasico
+        <p class="nota">Media de 5 pliegues (± desv. del F1); GRU: $n_semillas semillas (± desv.
+          entre semillas). Umbral 0,5 y $consecutivas ventanas.</p>
+        <p class="robustez" style="margin-top:1.5mm"><b>Robustez:</b> sin las 3 personas con cambio
+          de cámara, el F1 cambia $rob_base (base), $rob_clasico
           (clásico) y $rob_gru ± $rob_gru_desv (GRU): no se aprende la cámara.</p>
       </section>
 
@@ -165,34 +164,26 @@
       <section>
         <h2>Discusión y limitaciones</h2>
         <ul>
-          <li><b>La regla gana:</b> con unas $ventanas_train ventanas de entrenamiento por ronda,
-            ni el clásico ni la GRU la superan.</li>
+          <li><b>La regla gana:</b> con ~$ventanas_train ventanas de entrenamiento por ronda, ni el
+            clásico ni la GRU la superan; la GRU varía mucho entre semillas (F1 de $gru_f1_min a
+            $gru_f1_max).</li>
           <li><b>Falsas alarmas:</b> las $baseline_fa FA/h cuentan avisos nuevos; el sistema está
             en aviso el $pct_aviso_alerta % del tiempo de los vídeos de alerta (en el espejo, una
             pregunta por racha). En p31 no se apaga: quizá ya tenía sueño (etiquetas autoevaluadas).</li>
-          <li><b>Sutil frente a evidente:</b> se falla más si solo se entornan los ojos (F1 medio
-            $baseline_f1_evidente → $baseline_f1_sutil en el base, $clasico_f1_evidente →
-            $clasico_f1_sutil en el clásico). La GRU varía mucho: F1 de $gru_f1_min a
-            $gru_f1_max entre semillas. La inclinación de la cabeza aporta poco.</li>
-          <li><b>Limitaciones:</b> sin personas mayores (20-59 años, media 25 [1]); etiquetas por
-            vídeo completo; el EAR no distingue ojos entornados de mirar abajo; la demo vuelve a
-            preguntar si la somnolencia sigue.</li>
+          <li><b>Limitaciones:</b> se falla más con la somnolencia sutil (F1 $baseline_f1_evidente →
+            $baseline_f1_sutil en el base, $clasico_f1_evidente → $clasico_f1_sutil en el clásico);
+            sin personas mayores (20-59 años [1]); etiquetas por vídeo completo; el EAR confunde
+            ojos entornados con mirar hacia abajo.</li>
         </ul>
       </section>
 
       <section>
         <h2>Conclusiones</h2>
         <ul>
-          <li>Con pocos datos, <b>dos umbrales</b> (F1 $baseline_f1) superan al clásico y a la GRU, y se explican.</li>
+          <li><b>Dos umbrales</b> (F1 $baseline_f1) superan al clásico y a la GRU, y son fáciles de interpretar.</li>
           <li>Los retos: <b>falsas alarmas</b> y <b>somnolencia sutil</b>; faltan datos de personas mayores.</li>
           <li><b>Apoyo, no diagnóstico:</b> el espejo pregunta y la persona decide.</li>
         </ul>
-      </section>
-
-      <section class="privacidad">
-        <b>Privacidad por diseño:</b> el vídeo se procesa en el espejo y solo se conservan números
-        (EAR, MAR, ángulos de la cabeza); ninguna imagen se guarda ni sale. Los puntos faciales
-        no garantizan un anonimato total.
       </section>
     </div>
   </main>
