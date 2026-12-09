@@ -53,10 +53,15 @@ def flujo(cap, es_webcam, fps_muestreo):
 
 
 def texto(frame, linea, y, color=(255, 255, 255)):
-    # Sin tildes ni signos especiales: las fuentes de OpenCV no los dibujan.
-    cv2.putText(frame, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 0, 0), 4, cv2.LINE_AA)
-    cv2.putText(frame, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, 0.65, color, 1, cv2.LINE_AA)
-
+    # Fondo oscurecido + una sola capa de texto: legible en OpenCV 4 y 5.
+    # Sin tildes ni signos especiales: no todas las versiones de OpenCV los dibujan.
+    escala, grosor = 0.65, 2
+    (w, h), base = cv2.getTextSize(linea, cv2.FONT_HERSHEY_SIMPLEX, escala, grosor)
+    y0, y1 = max(y - h - 6, 0), min(y + base + 4, frame.shape[0])
+    x0, x1 = 6, min(12 + w + 6, frame.shape[1])
+    zona = frame[y0:y1, x0:x1]
+    zona[:] = (zona * 0.35).astype(frame.dtype)
+    cv2.putText(frame, linea, (12, y), cv2.FONT_HERSHEY_SIMPLEX, escala, color, grosor, cv2.LINE_AA)
 
 def dibujar_indicadores(frame, ind):
     if not ind or not ind.get("cara_ok"):
