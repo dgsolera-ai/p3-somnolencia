@@ -1,0 +1,13 @@
+{
+ "perclos": 0.0567,
+ "cierre_max_s": 1.0,
+ "seguidas": 3,
+ "criterio": "mejor sensibilidad con <= 3.0 falsas alarmas/h",
+ "personas": 25,
+ "en_ajuste": {
+  "f1": 0.693,
+  "recall": 0.59,
+  "fa_por_hora": 2.36
+ },
+ "nota": "Ajustado con todas las personas: las cifras son optimistas (ver results/ para la evaluación real)."
+}
