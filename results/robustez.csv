@@ -1,0 +1,5 @@
+modelo,entrenado,personas_test,f1,recall,precision,fa_por_hora
+Método base,"con p08, p34, p41",22,0.74,0.766,0.742,9.242
+Método base,"sin p08, p34, p41",22,0.717,0.713,0.756,7.418
+Modelo clásico,"con p08, p34, p41",22,0.655,0.624,0.803,6.436
+Modelo clásico,"sin p08, p34, p41",22,0.658,0.627,0.761,5.624

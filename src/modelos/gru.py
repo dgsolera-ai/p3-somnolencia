@@ -14,11 +14,15 @@ Para cada pliegue de test:
   4. Se predice la probabilidad de somnolencia en las ventanas de test.
 
 Escribe results/preds_gru.csv (o results/preds_gru_robusto.csv si se usa --excluir).
+Con --semilla N el nombre lleva la semilla: results/preds_gru_sN.csv / preds_gru_robusto_sN.csv.
+Una sola ejecución de la GRU no es fiable (varía con la semilla y hasta con el ordenador):
+para el póster se entrena con varias semillas y se resume con src/analisis/semillas.py.
 
 Uso (desde la raíz del repositorio):
     python -m src.modelos.gru                       # ejecución completa
     python -m src.modelos.gru --epocas 2            # prueba rápida de humo
     python -m src.modelos.gru --excluir p08 p34 p41 # análisis de robustez
+    python -m src.modelos.gru --semilla 43          # otra semilla
 """
 import argparse
 import time
@@ -115,10 +119,11 @@ def main():
     ap.add_argument("--capas", type=int, default=1)
     ap.add_argument("--dropout", type=float, default=0.3)
     ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--semilla", type=int, help="por defecto, la de config.yaml")
     args = ap.parse_args()
 
     cfg = leer_config()
-    semilla = cfg["semilla"]
+    semilla = cfg["semilla"] if args.semilla is None else args.semilla
     np.random.seed(semilla)
     torch.manual_seed(semilla)
 
@@ -155,6 +160,8 @@ def main():
 
     preds = pd.concat(partes, ignore_index=True)
     nombre = "gru_robusto" if args.excluir else "gru"
+    if args.semilla is not None:
+        nombre += f"_s{args.semilla}"
     ruta = guardar_preds(preds, nombre)
     print(f"\nPredicciones guardadas en {ruta}\n")
     print(evaluar_por_pliegue(preds, cfg).to_string())

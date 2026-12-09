@@ -6,7 +6,9 @@ maximizando el F1) y se aplican al pliegue de test.
 
 Uso (desde la raíz del repositorio):
     python -m src.modelos.baseline
+    python -m src.modelos.baseline --excluir p08 p34 p41   # análisis de robustez
 """
+import argparse
 import itertools
 
 import numpy as np
@@ -35,9 +37,17 @@ def ajustar_umbrales(train, cfg):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--excluir", nargs="*", default=[], help="personas a quitar (análisis de robustez)")
+    args = ap.parse_args()
+
     cfg = leer_config()
     ventanas = caracteristicas_ventanas(cargar_features(), cfg)
-    ventanas = ventanas[ventanas["clase"].isin(cfg["clases_principal"])].reset_index(drop=True)
+    ventanas = ventanas[ventanas["clase"].isin(cfg["clases_principal"])]
+    if args.excluir:
+        ventanas = ventanas[~ventanas["persona"].isin(args.excluir)]
+        print(f"Excluidas: {', '.join(args.excluir)}")
+    ventanas = ventanas.reset_index(drop=True)
 
     partes = []
     for pliegue, en_train, en_test in rondas(ventanas):
@@ -49,7 +59,7 @@ def main():
         partes.append(test)
 
     preds = pd.concat(partes, ignore_index=True)
-    ruta = guardar_preds(preds, "baseline")
+    ruta = guardar_preds(preds, "baseline_robusto" if args.excluir else "baseline")
     print(f"\nPredicciones guardadas en {ruta}\n")
     print(evaluar_por_pliegue(preds, cfg).to_string())
 

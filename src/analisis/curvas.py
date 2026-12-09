@@ -25,6 +25,10 @@ Las curvas son DESCRIPTIVAS: muestran cuánta detección se pierde al bajar las 
 alarmas. Se calculan sobre predicciones de test, así que no se usan para elegir un
 umbral "óptimo" y presentarlo como resultado limpio.
 
+Varias semillas: si existen results/preds_{modelo}_sN.csv (p. ej. la GRU con --semilla), se
+dibuja una línea fina por semilla y el punto grande es la MEDIA entre semillas, con barras de
+± una desviación en los dos ejes. No se promedian las probabilidades (no es un ensemble).
+
 Nota: el método base devuelve 0 o 1 (no una probabilidad), así que su umbral no cambia
 nada y solo varían las ventanas consecutivas (5 puntos distintos).
 
@@ -37,6 +41,7 @@ Uso (desde la raíz del repositorio, con los preds_*.csv ya generados):
     python -m src.analisis.curvas --modelos baseline clasico gru gru_robusto
 """
 import argparse
+import re
 from pathlib import Path
 
 import matplotlib
@@ -92,6 +97,17 @@ def frontera(tabla):
     return pd.DataFrame(filas)
 
 
+def ficheros_de(modelo):
+    """Las predicciones por semilla (preds_{modelo}_sN.csv) si existen; si no, preds_{modelo}.csv."""
+    patron = re.compile(rf"preds_{re.escape(modelo)}_s(\d+)\.csv")
+    por_semilla = sorted((int(m.group(1)), f) for f in Path("results").glob(f"preds_{modelo}_s*.csv")
+                         if (m := patron.fullmatch(f.name)))
+    if por_semilla:
+        return por_semilla
+    ruta = Path("results") / f"preds_{modelo}.csv"
+    return [(None, ruta)] if ruta.exists() else []
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--modelos", nargs="*", default=["baseline", "clasico", "gru"])
@@ -103,26 +119,44 @@ def main():
 
     fig, ax = plt.subplots(figsize=(7.5, 5.2), dpi=150)
     for modelo in args.modelos:
-        ruta = Path("results") / f"preds_{modelo}.csv"
-        if not ruta.exists():
-            print(f"Aviso: no encuentro {ruta}; me lo salto")
+        ficheros = ficheros_de(modelo)
+        if not ficheros:
+            print(f"Aviso: no encuentro predicciones de {modelo}; me lo salto")
             continue
-        preds = pd.read_csv(ruta)
-        tabla = puntos(preds, modelo, cfg)
-        todos.append(tabla)
         color = COLORES.get(modelo, "gray")
         marcador = MARCADORES.get(modelo, "o")
         etiqueta = NOMBRES.get(modelo, modelo)
+        varias = len(ficheros) > 1
+        if varias:
+            etiqueta += f" ({len(ficheros)} semillas)"
 
-        validos = tabla[~tabla["degenerado"]]
-        ax.scatter(validos["fa_por_hora"], validos["recall"], s=10, color=color, alpha=0.18, linewidths=0)
-        f = frontera(validos)
-        ax.plot(f["fa_por_hora"], f["recall"], color=color, lw=2, marker=marcador, ms=4, label=etiqueta)
+        defecto = []
+        for i, (semilla, ruta) in enumerate(ficheros):
+            preds = pd.read_csv(ruta)
+            tabla = puntos(preds, modelo, cfg).assign(semilla=semilla)
+            todos.append(tabla)
+            validos = tabla[~tabla["degenerado"]]
+            f = frontera(validos)
+            if varias:
+                ax.plot(f["fa_por_hora"], f["recall"], color=color, lw=1, alpha=0.5,
+                        label=etiqueta if i == 0 else None)
+            else:
+                ax.scatter(validos["fa_por_hora"], validos["recall"], s=10, color=color, alpha=0.18,
+                           linewidths=0)
+                ax.plot(f["fa_por_hora"], f["recall"], color=color, lw=2, marker=marcador, ms=4,
+                        label=etiqueta)
+            defecto.append(evaluar(preds, cfg))  # configuración por defecto: umbral 0,5 y 3 seguidas
 
-        d = evaluar(preds, cfg)  # configuración por defecto: umbral 0,5 y 3 seguidas
-        ax.scatter([d["fa_por_hora"]], [d["recall"]], s=120, color=color, marker=marcador,
+        d = pd.DataFrame(defecto)[["fa_por_hora", "recall"]]
+        fa, rec = d["fa_por_hora"].mean(), d["recall"].mean()
+        if varias:
+            ax.errorbar([fa], [rec], xerr=[d["fa_por_hora"].std()], yerr=[d["recall"].std()],
+                        color="black", lw=1, capsize=3, zorder=4)
+        ax.scatter([fa], [rec], s=120, color=color, marker=marcador,
                    edgecolors="black", linewidths=1.5, zorder=5)
-        print(f"{etiqueta:26} por defecto: {d['fa_por_hora']:5.2f} falsas alarmas/h, sensibilidad {d['recall']:.2f}")
+        extra = (f" (± {d['fa_por_hora'].std():.2f} y ± {d['recall'].std():.2f} entre semillas)"
+                 if varias else "")
+        print(f"{etiqueta:26} por defecto: {fa:5.2f} falsas alarmas/h, sensibilidad {rec:.2f}{extra}")
 
     if not todos:
         raise SystemExit("No hay ningún preds_*.csv; ejecuta antes los modelos")
@@ -133,7 +167,8 @@ def main():
     ax.set_ylim(0, 1.02)
     ax.set_xlim(left=0)
     ax.grid(alpha=0.25)
-    ax.legend(loc="lower right", title="Línea = mejor frontera\nPunto grande = umbral 0,5 y 3 ventanas")
+    ax.legend(loc="lower right", title="Línea = mejor frontera\nPunto grande = umbral 0,5 y 3 ventanas\n"
+                                       "(media ± desv. si hay varias semillas)")
     fig.tight_layout()
     fig.savefig("results/figuras/curvas_sens_fa.png")
 
