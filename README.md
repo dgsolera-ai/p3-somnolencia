@@ -1,5 +1,9 @@
 # Detección de somnolencia por vídeo en un espejo inteligente
 
+![Demo del espejo con la persona p33 de UTA-RLDD: a la izquierda despierta, a la derecha con sueño. Solo se dibujan los puntos faciales sobre fondo oscuro, con los del EAR resaltados, y la interfaz del espejo pasa de calibrar a ventanas positivas, a preguntar y a avisar al contacto](docs/demo.gif)
+
+*p33 despierta (izquierda) y con sueño (derecha), acelerado ×8; solo puntos faciales, sin ninguna imagen del vídeo. El vídeo original de UTA-RLDD no se incluye en el repositorio.*
+
 Entornos Inteligentes · Práctica 3 · Trabajo 9 · Universidad de Alicante (curso 2026/27)
 
 Servicio para un espejo inteligente que detecta señales de somnolencia o fatiga marcada
