@@ -66,11 +66,18 @@ def mostrar(ev, registro):
         print("[nivel 0] La persona ha confirmado que está bien. Vuelvo a vigilar.", flush=True)
 
 
-def dibujar(frame, monitor, ahora, hasta_nivel2, ind):
+def dibujar(frame, monitor, ahora, hasta_nivel2, ind, ventana=None):
     import cv2
     from demo.webcam import dibujar_indicadores, texto
     dibujar_indicadores(frame, ind)
     alto = frame.shape[0]
+    if ventana is not None:   # resumen de la última ventana de 60 s
+        if ventana["positiva"] is None:
+            linea = "Ventana: poca cara, se abstiene"
+        else:
+            linea = (f"Ventana: PERCLOS {ventana['perclos']:.2f}  cierre {ventana['cierre_max_s']:.1f} s  "
+                     f"-> {'positiva' if ventana['positiva'] else 'normal'} ({ventana['seguidas']} seguidas)")
+        texto(frame, linea, 100, (0, 200, 255) if ventana["positiva"] else (255, 255, 255))
     if monitor.calibrando:
         texto(frame, f"Calibrando: mire al espejo con los ojos normales ({monitor.segundos_de_sesion():.0f} s)",
               alto - 44, COLORES[1])
@@ -133,7 +140,7 @@ def main():
             raise SystemExit("No puedo abrir la cámara/vídeo.")
         fuente = flujo(cap, args.video is None, cfg["fps_muestreo"])
 
-    registro, ultimo, hasta_nivel2 = [], None, 0.0
+    registro, ultimo, hasta_nivel2, ventana = [], None, 0.0, None
     t_pregunta = None
     for t_s, frame, ind in fuente:
         ahora = time.monotonic()
@@ -149,6 +156,8 @@ def main():
         eventos.append(monitor.comprobar(ahora))
         for ev in filter(None, eventos):
             mostrar(ev, registro)
+            if ev["tipo"] == "ventana":
+                ventana = ev
             if ev["tipo"] == "aviso_contacto":
                 hasta_nivel2 = ahora + 6
             if ev["tipo"] in ("aviso_contacto", "confirmada"):
@@ -156,7 +165,7 @@ def main():
 
         if pantalla and frame is not None:
             import cv2
-            dibujar(frame, monitor, ahora, hasta_nivel2, ultimo)
+            dibujar(frame, monitor, ahora, hasta_nivel2, ultimo, ventana)
             cv2.imshow("Espejo inteligente", frame)
             tecla = cv2.waitKey(1) & 0xFF
             if tecla in (ord("q"), 27):

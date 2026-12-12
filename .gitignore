@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 models/
 .vscode/
+poster/vista-*.png
+presentacion/*.mp4
+presentacion/presentacion.html

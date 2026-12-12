@@ -57,6 +57,9 @@ def texto(frame, linea, y, color=(255, 255, 255)):
     # Sin tildes ni signos especiales: no todas las versiones de OpenCV los dibujan.
     escala, grosor = 0.65, 2
     (w, h), base = cv2.getTextSize(linea, cv2.FONT_HERSHEY_SIMPLEX, escala, grosor)
+    if w > frame.shape[1] - 24:  # si no cabe, se encoge en vez de cortarse
+        escala *= (frame.shape[1] - 24) / w
+        (w, h), base = cv2.getTextSize(linea, cv2.FONT_HERSHEY_SIMPLEX, escala, grosor)
     y0, y1 = max(y - h - 6, 0), min(y + base + 4, frame.shape[0])
     x0, x1 = 6, min(12 + w + 6, frame.shape[1])
     zona = frame[y0:y1, x0:x1]
